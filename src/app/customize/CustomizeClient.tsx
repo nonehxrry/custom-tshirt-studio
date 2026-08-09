@@ -294,8 +294,8 @@ export default function CustomizePage() {
 
   return (
     <main className="min-h-screen bg-slate-950 px-4 py-10 text-slate-100 sm:px-10">
-      <div className="mx-auto flex max-w-7xl flex-col gap-10 lg:flex-row">
-        <section className="w-full lg:w-[58%] space-y-8">
+      <div className="mx-auto flex max-w-7xl flex-col gap-10 lg:flex-row lg:items-start min-w-0">
+        <section className="w-full lg:w-[58%] min-w-0 space-y-8">
           <div className="rounded-3xl border border-white/10 bg-slate-900/80 p-6">
             <div className="mb-6 flex flex-col gap-4 md:flex-row md:items-center md:justify-between">
               <div>
@@ -312,9 +312,9 @@ export default function CustomizePage() {
               </div>
             </div>
 
-            <div className="grid gap-4 md:grid-cols-[0.75fr_0.25fr]">
+            <div className="grid gap-4 md:grid-cols-[1fr_minmax(280px,360px)]">
               <div className="rounded-3xl border border-white/10 bg-slate-950/90 p-4">
-                <div className="relative h-[560px] overflow-hidden rounded-[2rem] border border-white/10 bg-slate-800/70">
+                <div className="relative h-[560px] min-h-[560px] w-full max-w-full overflow-hidden rounded-[2rem] border border-white/10 bg-slate-800/70">
                   <div className="absolute inset-0 bg-[radial-gradient(circle_at_top,_rgba(255,255,255,0.06),_transparent_50%),radial-gradient(circle_at_bottom,_rgba(255,255,255,0.04),_transparent_45%)]" />
                   <Stage width={560} height={560}>
                     <Layer>
@@ -369,7 +369,7 @@ export default function CustomizePage() {
                     <button type="button" onClick={addText} className="rounded-2xl bg-violet-500 px-4 py-3 text-sm font-semibold text-white transition hover:bg-violet-400">
                       Add Text
                     </button>
-                    <div className="flex flex-wrap gap-3">
+                    <div className="grid gap-3 sm:grid-cols-2">
                       {['star', 'heart', 'circle', 'badge'].map((shape) => (
                         <button key={shape} type="button" onClick={() => addShape(shape)} className="rounded-2xl border border-white/10 px-4 py-3 text-sm text-slate-200 transition hover:border-violet-400">
                           {shape}
@@ -407,7 +407,12 @@ export default function CustomizePage() {
                       <label className="text-xs uppercase tracking-[0.24em] text-slate-500">Selected side</label>
                       <div className="flex gap-2">
                         {['front', 'back'].map((option) => (
-                          <button key={option} type="button" onClick={() => setSide(option as "front" | "back")} className="rounded-2xl border px-4 py-2 text-sm transition hover:border-violet-400">
+                          <button
+                            key={option}
+                            type="button"
+                            onClick={() => setSide(option as "front" | "back")}
+                            className={`rounded-2xl border px-4 py-2 text-sm transition hover:border-violet-400 ${side === option ? 'border-violet-400 bg-violet-500/10 text-white' : 'border-white/10 text-slate-100'}`}
+                          >
                             {option}
                           </button>
                         ))}
@@ -520,7 +525,7 @@ export default function CustomizePage() {
           </section>
         </section>
 
-        <aside className="w-full lg:w-[42%] space-y-6">
+        <aside className="w-full lg:w-[42%] lg:max-w-[420px] min-w-0 space-y-6">
           <PreviewShirt customization={currentDesign} />
           <div className="rounded-3xl border border-white/10 bg-slate-900/80 p-6">
             <div className="mb-4 flex items-center justify-between">
