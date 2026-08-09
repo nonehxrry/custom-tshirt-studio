@@ -3,7 +3,7 @@
 A polished Next.js e-commerce experience for building, customizing, and ordering branded t-shirts. This repository includes a working product catalog, customer login, design studio, cart flow, and order preview pages.
 
 ## Demo
-
+- **Live Link:** https://custom-tshirt-studio.vercel.app/
 - **Live preview:** run locally at `http://localhost:3000`
 - **Repository:** https://github.com/nonehxrry/custom-tshirt-studio
 
