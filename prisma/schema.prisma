@@ -1,0 +1,69 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "sqlite"
+  url      = env("DATABASE_URL")
+}
+
+model User {
+  id        String   @id @default(uuid())
+  name      String
+  email     String   @unique
+  password  String
+  createdAt DateTime @default(now())
+  orders    Order[]
+  designs   Design[]
+}
+
+model Product {
+  id          String   @id @default(uuid())
+  slug        String   @unique
+  name        String
+  description String
+  basePrice   Int
+  rating      Float    @default(4.8)
+  reviewCount Int      @default(24)
+  images      String
+  colors      String
+  sizes       String
+  categories  String
+  createdAt   DateTime @default(now())
+}
+
+model Design {
+  id        String   @id @default(uuid())
+  user      User?    @relation(fields: [userId], references: [id])
+  userId    String?
+  name      String
+  data      String
+  createdAt DateTime @default(now())
+}
+
+model Order {
+  id              String      @id @default(uuid())
+  user            User        @relation(fields: [userId], references: [id])
+  userId          String
+  status          String      @default("Pending")
+  total           Int
+  shippingAddress String
+  paymentMethod   String
+  createdAt       DateTime    @default(now())
+  items           OrderItem[]
+}
+
+model OrderItem {
+  id            String   @id @default(uuid())
+  order         Order    @relation(fields: [orderId], references: [id])
+  orderId       String
+  productId     String
+  productName   String
+  color         String
+  size          String
+  quantity      Int
+  unitPrice     Int
+  subtotal      Int
+  customization String
+  thumbnail     String
+}
